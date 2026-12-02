@@ -25,7 +25,6 @@ pipeline-ingesta-limpieza/
 │
 ├── datos/
 │   ├── ventas.csv
-│   └── ventas.xlsx
 │
 ├── src/
 │   ├── __init__.py
