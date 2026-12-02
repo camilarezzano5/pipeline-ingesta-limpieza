@@ -17,8 +17,6 @@ El proyecto permite aplicar técnicas de limpieza, normalización y tratamiento 
 
 ## 3. Estructura del proyecto
 
-El proyecto presenta la siguiente organización:
-
 ```text
 pipeline-ingesta-limpieza/
 │
@@ -37,4 +35,14 @@ pipeline-ingesta-limpieza/
 │   └── carga.py
 │
 ├── output/
-│   └
+│   └── ventas_limpias.parquet
+│
+└── evidencias/
+    ├── 01_extraccion.png
+    ├── 02_transformacion.png
+    ├── 03_ejecucion.png
+    ├── 04_parquet.png
+    └── README.md
+```
+
+La carpeta `datos/` contiene el archivo original. La carpeta `src/` almacena los módulos del proceso ETL. La carpeta `output/` contiene el archivo generado y `e
