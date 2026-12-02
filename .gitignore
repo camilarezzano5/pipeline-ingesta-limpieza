@@ -1,6 +1,10 @@
 __pycache__/
-*.pyc
+*.py[cod]
 .venv/
 venv/
 .env
-output/
+.env.*
+!.env.example
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
