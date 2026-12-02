@@ -4,13 +4,13 @@
 
 Este proyecto implementa un pipeline ETL (Extract, Transform, Load) utilizando Python y Pandas para automatizar el proceso de extracción, transformación y carga de datos.
 
-El objetivo es desarrollar un proceso modular que permita importar datos desde archivos CSV, realizar tareas de limpieza y normalización, gestionar valores nulos y duplicados, y almacenar los resultados en formato Parquet.
+El objetivo es desarrollar un proceso modular de ingesta y limpieza de datos, optimizando su estructura y almacenamiento mediante la generación de archivos en formato Parquet.
 
-El proyecto busca aplicar buenas prácticas de programación, organización modular y optimización del almacenamiento de datos.
+El proyecto permite aplicar técnicas de limpieza, normalización y tratamiento de valores nulos, facilitando la preparación de datos para futuros procesos de análisis y Machine Learning.
 
 ## 2. Tecnologías utilizadas
 
-- **Python:** lenguaje utilizado para desarrollar el pipeline.
+- **Python:** lenguaje de programación utilizado para desarrollar el pipeline.
 - **Pandas:** biblioteca para la manipulación y transformación de datos.
 - **PyArrow:** motor utilizado para exportar los datos en formato Parquet.
 - **OpenPyXL:** biblioteca para trabajar con archivos Excel.
@@ -22,20 +22,19 @@ El proyecto presenta la siguiente organización:
 ```text
 pipeline-ingesta-limpieza/
 │
+├── main.py
+├── requirements.txt
+├── README.md
+├── .gitignore
+│
 ├── datos/
 │   └── ventas.csv
-│
-├── evidencias/
-│   ├── 01_extraccion.png
-│   ├── 02_transformacion.png
-│   ├── 03_ejecucion.png
-│   ├── 04_parquet.png
-│   └── README.md
-│
-├── output/
-│   └── ventas_limpias.parquet
 │
 ├── src/
 │   ├── __init__.py
 │   ├── extraccion.py
-│   ├── transformacion
+│   ├── transformacion.py
+│   └── carga.py
+│
+├── output/
+│   └
