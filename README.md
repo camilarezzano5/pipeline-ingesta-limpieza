@@ -55,13 +55,15 @@ El proyecto está organizado en tres módulos independientes que permiten separa
 
 La función `extraer_datos()` se encarga de:
 
-- Leer archivos CSV mediante Pandas.
-- Cargar los datos en un DataFrame.
+- Leer archivos CSV mediante `pd.read_csv()`.
+- Leer archivos Excel en formatos `.xlsx` y `.xls` mediante `pd.read_excel()`.
+- Cargar los datos en un DataFrame de Pandas.
 - Optimizar los tipos de datos mediante `convert_dtypes()`.
+- Validar los formatos de archivo admitidos.
 - Informar la cantidad de registros y columnas extraídas.
 - Gestionar posibles errores durante la lectura del archivo.
 
-El archivo utilizado actualmente como entrada es `datos/ventas.csv`.
+El archivo utilizado actualmente como entrada es `datos/ventas.csv`, aunque el módulo también admite archivos Excel.
 
 ### 4.2. Transformación (transformacion.py)
 
