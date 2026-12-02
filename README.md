@@ -1,20 +1,19 @@
-
 # Pipeline de Ingesta y Limpieza de Datos
 
-## Descripción del proyecto
+## 1. Descripción del proyecto
 
 Este proyecto implementa un pipeline ETL (Extract, Transform, Load) utilizando Python y Pandas para automatizar la extracción, transformación y carga de datos.
 
-El objetivo es optimizar el procesamiento de datos mediante una estructura modular y generar archivos en formato Parquet.
+El objetivo es desarrollar un proceso modular de ingesta y limpieza de datos, optimizando su estructura y almacenamiento mediante la generación de archivos en formato Parquet.
 
-## Tecnologías utilizadas
+## 2. Tecnologías utilizadas
 
 - Python
 - Pandas
 - PyArrow
 - OpenPyXL
 
-## Estructura del proyecto
+## 3. Estructura del proyecto
 
 ```text
 pipeline-ingesta-limpieza/
@@ -24,61 +23,46 @@ pipeline-ingesta-limpieza/
 ├── README.md
 ├── .gitignore
 │
-└── src/
-    ├── __init__.py
-    ├── extraccion.py
-    ├── transformacion.py
-    └── carga.py
+├── datos/
+│   ├── ventas.csv
+│   └── ventas.xlsx
+│
+├── src/
+│   ├── __init__.py
+│   ├── extraccion.py
+│   ├── transformacion.py
+│   └── carga.py
+│
+├── output/
+│   └── ventas_limpias.parquet
+│
+└── evidencias/
+    ├── 01_extraccion.png
+    ├── 02_transformacion.png
+    ├── 03_ejecucion.png
+    └── 04_parquet.png
 ```
 
-## Etapas del pipeline
+## 4. Arquitectura del pipeline ETL
 
-### 1. Extracción
+El proyecto está organizado en tres módulos independientes:
 
-Se utiliza Pandas para leer los archivos CSV y cargar los datos en un DataFrame.
+### 4.1. Extracción (extraccion.py)
 
-### 2. Transformación
+Se utiliza Pandas para leer archivos de origen en formato CSV y Excel.
 
-Se realizan las siguientes tareas:
+La función `extraer_datos()`:
+- Identifica el formato del archivo.
+- Lee los datos y los almacena en un DataFrame.
+- Optimiza los tipos de datos mediante `convert_dtypes()`.
+- Informa la cantidad de registros y columnas extraídas.
+
+### 4.2. Transformación (transformacion.py)
+
+La función `transformar_datos()` realiza las siguientes operaciones:
 
 - Normalización de nombres de columnas.
 - Eliminación de filas completamente vacías.
 - Eliminación de registros duplicados.
 - Tratamiento de valores nulos numéricos mediante la mediana.
-- Tratamiento de valores nulos de texto mediante la categoría "sin_dato".
-
-### 3. Carga
-
-Los datos procesados se exportan a formato Parquet mediante PyArrow.
-
-Este formato permite una lectura eficiente, compresión y almacenamiento columnar, facilitando su utilización en proyectos de Machine Learning.
-
-## Instalación
-
-Clonar el repositorio:
-
-```bash
-git clone https://github.com/camilarezzano5/pipeline-ingesta-limpieza.git
-```
-
-Instalar las dependencias:
-
-```bash
-pip install -r requirements.txt
-```
-
-## Ejecución
-
-Ejecutar el siguiente comando desde la carpeta principal:
-
-```bash
-python main.py
-```
-
-## Resultado esperado
-
-El pipeline genera un archivo Parquet con los datos procesados en la carpeta output.
-
-## Autora
-
-Camila Rezzano
+- Tratamiento de valores nulos de
