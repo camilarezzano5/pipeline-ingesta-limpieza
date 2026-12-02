@@ -1,29 +1,28 @@
 # Pipeline de Ingesta y Limpieza de Datos
 
-## 1. Descripción del proyecto
+## Descripción del proyecto
 
-Este proyecto implementa un pipeline ETL (Extract, Transform, Load) utilizando Python y Pandas para automatizar la extracción, transformación y carga de datos.
+Este proyecto consiste en el desarrollo de un pipeline ETL (Extract, Transform, Load) modular utilizando Python y Pandas.
 
-El objetivo es desarrollar un proceso modular de ingesta y limpieza de datos, optimizando su estructura y almacenamiento mediante la generación de archivos en formato Parquet.
+El objetivo es automatizar la extracción, limpieza, transformación y almacenamiento de datos provenientes de archivos CSV y Excel, generando como resultado un archivo optimizado en formato Parquet.
 
-El proyecto permite aplicar técnicas de limpieza, normalización y tratamiento de valores nulos, facilitando la preparación de los datos para futuros procesos de análisis.
+El proyecto busca aplicar buenas prácticas de programación, modularización, optimización de tipos de datos y organización de archivos.
 
-## 2. Tecnologías utilizadas
+## Tecnologías utilizadas
 
-- **Python:** lenguaje de programación utilizado para desarrollar el pipeline.
-- **Pandas:** biblioteca para la manipulación y transformación de datos.
-- **PyArrow:** motor utilizado para exportar los datos en formato Parquet.
-- **OpenPyXL:** biblioteca disponible para trabajar con archivos Excel.
+- Python
+- Pandas
+- PyArrow
+- OpenPyXL
+- xlrd
+- Parquet
+- Google Colab
+- GitHub
 
-## 3. Estructura del proyecto
+## Estructura del proyecto
 
 ```text
 pipeline-ingesta-limpieza/
-│
-├── main.py
-├── requirements.txt
-├── README.md
-├── .gitignore
 │
 ├── datos/
 │   └── ventas.csv
@@ -34,142 +33,151 @@ pipeline-ingesta-limpieza/
 │   ├── transformacion.py
 │   └── carga.py
 │
+├── evidencias/
+│   ├── 01_extraccion.png
+│   ├── 02_transformacion.png
+│   ├── 03_ejecucion.png
+│   ├── 04_parquet.png
+│   └── README.md
+│
 ├── output/
 │   └── ventas_limpias.parquet
 │
-└── evidencias/
-    ├── 01_extraccion.png
-    ├── 02_transformacion.png
-    ├── 03_ejecucion.png
-    ├── 04_parquet.png
-    └── README.md
+├── main.py
+├── requirements.txt
+├── .gitignore
+└── README.md
 ```
 
-La carpeta `datos/` contiene el archivo original. La carpeta `src/` almacena los módulos del proceso ETL. La carpeta `output/` contiene el archivo generado y `evidencias/` reúne las capturas de pantalla que documentan la ejecución.
+## Descripción de los módulos
 
-## 4. Arquitectura del pipeline ETL
+El pipeline está dividido en módulos independientes para facilitar su mantenimiento, reutilización y escalabilidad.
 
-El proyecto está organizado en tres módulos independientes que permiten separar las responsabilidades de cada etapa del proceso.
+### 1. Extracción – `extraccion.py`
 
-### 4.1. Extracción (extraccion.py)
+Este módulo se encarga de leer archivos CSV y Excel mediante Pandas.
 
-La función `extraer_datos()` se encarga de:
+Sus principales funcionalidades son:
 
-- Leer archivos CSV mediante `pd.read_csv()`.
-- Leer archivos Excel en formatos `.xlsx` y `.xls` mediante `pd.read_excel()`.
-- Cargar los datos en un DataFrame de Pandas.
-- Optimizar los tipos de datos mediante `convert_dtypes()`.
-- Validar los formatos de archivo admitidos.
-- Informar la cantidad de registros y columnas extraídas.
-- Gestionar posibles errores durante la lectura del archivo.
+- Lectura de archivos CSV y Excel.
+- Validación del formato de entrada.
+- Conversión de tipos de datos mediante `convert_dtypes()`.
+- Optimización de columnas numéricas mediante `pd.to_numeric()` y `downcast="integer"`.
+- Medición del consumo de memoria antes y después de la optimización.
+- Manejo de errores durante la lectura de archivos.
 
-El archivo utilizado actualmente como entrada es `datos/ventas.csv`, aunque el módulo también admite archivos Excel.
+### 2. Transformación – `transformacion.py`
 
-### 4.2. Transformación (transformacion.py)
+Este módulo realiza la limpieza y normalización de los datos.
 
-La función `transformar_datos()` realiza las siguientes operaciones:
+Sus principales funcionalidades son:
 
-- Normalización de los nombres de las columnas.
-- Eliminación de filas completamente vacías.
+- Normalización de nombres de columnas.
+- Eliminación de registros completamente vacíos.
 - Eliminación de registros duplicados.
-- Tratamiento de valores nulos numéricos mediante la mediana.
-- Tratamiento de valores nulos de texto mediante la categoría `sin_dato`.
-- Verificación de los valores nulos restantes.
+- Tratamiento de valores nulos.
+- Reemplazo de valores faltantes en columnas numéricas mediante la mediana.
+- Reemplazo de valores faltantes en columnas de texto mediante la etiqueta `sin_dato`.
 
-Estas operaciones permiten mejorar la calidad y consistencia de los datos.
+### 3. Carga – `carga.py`
 
-### 4.3. Carga (carga.py)
+Este módulo se encarga de almacenar los datos procesados.
 
-La función `cargar_parquet()` se encarga de:
+Sus funcionalidades incluyen:
 
-- Crear automáticamente la carpeta de salida si no existe.
-- Exportar los datos transformados en formato Parquet.
-- Utilizar PyArrow como motor de escritura.
-- Excluir el índice del DataFrame durante la exportación.
-- Informar la ubicación y el tamaño del archivo generado.
-- Gestionar posibles errores durante la carga.
+- Creación automática de la carpeta de salida.
+- Exportación de los datos en formato Parquet.
+- Uso de PyArrow como motor de escritura.
+- Visualización de la ruta y el tamaño del archivo generado.
 
-El archivo resultante se almacena en:
+### 4. Ejecución principal – `main.py`
 
-`output/ventas_limpias.parquet`
+Este archivo coordina las tres etapas del pipeline ETL:
 
-## 5. Instalación y configuración
+1. Extracción de datos.
+2. Transformación y limpieza.
+3. Carga y almacenamiento en formato Parquet.
 
-Para ejecutar el proyecto localmente, seguir los siguientes pasos:
+## Optimización de tipos de datos y memoria
 
-### Paso 1. Clonar el repositorio
+Durante la etapa de extracción se implementó una optimización de los tipos de datos mediante `convert_dtypes()` y `pd.to_numeric()` con la opción `downcast="integer"`.
 
-```bash
-git clone https://github.com/camilarezzano5/pipeline-ingesta-limpieza.git
-```
+También se incorporó una medición del consumo de memoria antes y después de la optimización.
 
-### Paso 2. Ingresar a la carpeta del proyecto
+En la ejecución de prueba se obtuvieron los siguientes resultados:
 
-```bash
-cd pipeline-ingesta-limpieza
-```
+| Indicador | Resultado |
+|---|---:|
+| Memoria inicial | 1.147 bytes |
+| Memoria final | 1.059 bytes |
+| Variación de memoria | 7,67 % de reducción |
 
-### Paso 3. Instalar las dependencias
+Esta optimización permite utilizar los recursos de memoria de manera más eficiente durante el procesamiento de los datos.
+
+## Instalación
+
+Para instalar las dependencias necesarias, ejecutar:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## 6. Ejecución del proyecto
+## Ejecución del pipeline
 
-Desde la carpeta principal del repositorio, ejecutar:
+Desde la carpeta principal del proyecto, ejecutar:
 
 ```bash
 python main.py
 ```
 
-El archivo `main.py` funciona como punto de entrada y coordina las tres etapas del pipeline ETL:
+El pipeline realizará automáticamente las etapas de extracción, transformación y carga.
 
-1. Extracción de los datos originales.
-2. Transformación y limpieza de los registros.
-3. Carga y exportación de los datos en formato Parquet.
+## Resultados de la ejecución
 
-La carpeta `output/` se crea automáticamente si no existe.
-
-El proyecto también fue ejecutado y verificado utilizando Google Colab.
-
-## 7. Resultados obtenidos
-
-Durante la ejecución del pipeline se obtuvieron los siguientes resultados:
+En la prueba realizada se obtuvieron los siguientes resultados:
 
 | Indicador | Resultado |
 |---|---:|
-| Registros originales | 8 |
-| Columnas originales | 5 |
+| Registros extraídos | 8 |
+| Columnas procesadas | 5 |
 | Registros finales | 7 |
-| Columnas finales | 5 |
 | Valores nulos restantes | 0 |
+| Archivo generado | ventas_limpias.parquet |
+| Tamaño del archivo | 3.612 bytes |
 
-Se verificó la correcta ejecución de las etapas de extracción, transformación y carga.
+El proceso finalizó correctamente y generó el archivo Parquet en la carpeta `output/`.
 
-Además, se comprobó la generación del archivo `ventas_limpias.parquet` y su correcta lectura mediante Pandas.
+## Justificación del formato Parquet
 
-## 8. Evidencias del proyecto
+Se eligió el formato Parquet para almacenar los datos transformados debido a que es un formato columnar que permite una lectura eficiente de la información.
 
-En la carpeta `evidencias/` se incluyen capturas de pantalla que permiten verificar las distintas etapas del proceso:
+Entre sus principales ventajas se destacan:
 
-- **01_extraccion.png:** visualización de los datos originales y resultado de la extracción.
-- **02_transformacion.png:** aplicación de los procesos de limpieza y tratamiento de valores nulos.
-- **03_ejecucion.png:** ejecución completa del pipeline ETL y resultados obtenidos.
-- **04_parquet.png:** comprobación de la generación y lectura del archivo Parquet.
+- Compresión y almacenamiento eficiente.
+- Lectura selectiva de columnas.
+- Conservación de los tipos de datos.
+- Buen rendimiento en procesos de análisis de datos.
+- Compatibilidad con herramientas utilizadas en proyectos de Machine Learning y procesamiento de datos.
 
-Estas evidencias documentan el funcionamiento del proyecto y los resultados obtenidos.
+Por estas características, Parquet resulta adecuado para almacenar los datos limpios y facilitar su utilización en etapas posteriores de análisis y modelado.
 
-## 9. Conclusión
+## Evidencias del proyecto
 
-El desarrollo de este proyecto permitió implementar un pipeline ETL modular utilizando Python y Pandas, aplicando técnicas de extracción, limpieza, transformación y almacenamiento de datos.
+Dentro de la carpeta `evidencias/` se incluyen capturas de pantalla que documentan las distintas etapas del desarrollo:
 
-La organización del código en módulos independientes facilita su mantenimiento, reutilización y ampliación.
+- `01_extraccion.png`: proceso de extracción de datos.
+- `02_transformacion.png`: proceso de limpieza y transformación.
+- `03_ejecucion.png`: ejecución completa del pipeline ETL.
+- `04_parquet.png`: archivo Parquet generado.
 
-Finalmente, la exportación en formato Parquet permite disponer de un conjunto de datos procesado y estructurado, preparado para su utilización en futuros proyectos de análisis de datos.
+## Conclusión
 
-## 10. Autora
+El desarrollo de este proyecto permitió implementar un pipeline ETL modular utilizando Python y Pandas, aplicando técnicas de extracción, limpieza, normalización y almacenamiento de datos.
 
-**Camila Rezzano**
+Además, se incorporaron mecanismos de optimización de tipos de datos y medición del consumo de memoria, mejorando la eficiencia del procesamiento.
 
-Proyecto desarrollado como práctica de ingesta, transformación y almacenamiento de datos.
+La modularización facilita el mantenimiento y la reutilización del código, mientras que el almacenamiento en formato Parquet permite disponer de datos estructurados y preparados para futuras etapas de análisis y Machine Learning.
+
+## Autor
+
+Proyecto desarrollado como práctica de adquisición, transformación y almacenamiento de datos.
