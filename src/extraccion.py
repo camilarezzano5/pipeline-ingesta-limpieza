@@ -1,18 +1,27 @@
 
 import pandas as pd
+from pathlib import Path
 
 
 def extraer_datos(ruta):
     """
-    Lee un archivo CSV y devuelve un DataFrame.
+    Lee archivos CSV o Excel y devuelve un DataFrame.
     Optimiza los tipos de datos para reducir memoria.
     """
 
     try:
-        datos = pd.read_csv(
-            ruta,
-            low_memory=False
-        )
+        extension = Path(ruta).suffix.lower()
+
+        if extension == ".csv":
+            datos = pd.read_csv(ruta, low_memory=False)
+
+        elif extension in [".xlsx", ".xls"]:
+            datos = pd.read_excel(ruta)
+
+        else:
+            raise ValueError(
+                f"Formato no compatible: {extension}"
+            )
 
         # Optimización de tipos de datos
         datos = datos.convert_dtypes()
